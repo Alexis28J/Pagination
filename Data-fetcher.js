@@ -6,16 +6,17 @@ class DataFetcher {    //Classe di utilità (vedi README.md)
     constructor(limit=20){    //20 dati alla volta per pagina    //constructor(offset, limit)
           this.limit = limit;
           this.offset = 0;    //da dove inizia a visualizzare - in questo caso dalla prima pagina
+          this.pokemonUrl = 'https://pokeapi.co/api/v2/pokemon?offset=' + this.offset + '&limit=' + this.limit;  //1*
     }
 
     // metodo per fare la chiamata API
     getData(){
 
-        const pokemonUrl = 'https://pokeapi.co/api/v2/pokemon?offset=' + this.offset + '&limit=' + this.limit;
+        //const pokemonUrl = 'https://pokeapi.co/api/v2/pokemon?offset=' + this.offset + '&limit=' + this.limit;  //1* posso metterlo come proprietà
         //offset → indica da quale posizione iniziare a leggere i Pokémon. Ad esempio, offset=0 parte dal primo Pokémon, offset=20 parte dal ventunesimo, e così via.
         //limit → indica quanti Pokémon vuoi ricevere in una singola chiamata. Ad esempio, limit=10 ti restituisce 10 Pokémon a partire dall’offset specificato.
 
-        return fetch(pokemonUrl)
+        return fetch(this.pokemonUrl)  //2* Adesso mettiamo this.pokemonUrl invece di pokemonUrl
         //fetch(pokemonUrl). Avvia una richiesta HTTP verso l’URL contenuto in pokemonUrl. 
         //→ fetch restituisce una Promise che rappresenta la risposta del server.
 
@@ -66,20 +67,24 @@ class DataFetcher {    //Classe di utilità (vedi README.md)
 
     previousPage(){
         if (this.previousPageUrl) {
-                    return fetch(this.previousPageUrl)
-                    .then(resp => resp.json())  
-                    .then(result => this.prepareData(result))
-                    .catch(err => console.log(err));
+            this.pokemonUrl = this.previousPageUrl;  //3*
+            return this.getData();
+                    // return fetch(this.previousPageUrl)    //questo codice è identico a quello di get Data() - vedi 1*
+                    // .then(resp => resp.json())  
+                    // .then(result => this.prepareData(result))
+                    // .catch(err => console.log(err));
         }
     }
 
 
     nextPage(){
         if (this.nextPageUrl) {
-                    return fetch(this.nextPageUrl)
-                    .then(resp => resp.json())  
-                    .then(result => this.prepareData(result))
-                    .catch(err => console.log(err));
+            this.pokemonUrl = this.nextPageUrl;     //3*
+            return this.getData();
+                    // return fetch(this.nextPageUrl)       //anche questo codice è identico a quello di get Data(), quindi è meglio riordinare tutto - vedi 1*
+                    // .then(resp => resp.json())  
+                    // .then(result => this.prepareData(result))
+                    // .catch(err => console.log(err));
         } 
     }
 }

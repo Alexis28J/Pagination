@@ -1,6 +1,6 @@
 # Pagination
 
-Martedì 2 dicembre 2025: Lezione di "Pagination"
+Martedì 2 dicembre 2025: Lezione di "Pagination" con una lista di Pokemon
 
 - Esempio pratico di URL con i parametri di paginazione:
 Se this.offset = 20 e this.limit = 10, l’URL diventa:
